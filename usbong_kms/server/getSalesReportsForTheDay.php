@@ -9,7 +9,7 @@
   @company: USBONG
   @author: SYSON, MICHAEL B.
   @date created: 20200521
-  @date updated: 20260901; from 20260828
+  @date updated: 20261130; from 20261022
   @website address: www.usbong.ph
   
   Input:
@@ -1095,14 +1095,21 @@
 						else if (strpos(str_replace(" ","",strtoupper($value['notes'])), "MEDCERT6")!==false) {	
 							$iCurrExtraFeeValue+=300*2;
 						}
-						else {
-							//edited by Mike, 20251124
-							
+						else {							
+							//edited by Mike, 20261130; from 20251124
+/*							
 							if ((strpos(str_replace(" ","",strtoupper($value['notes'])), "MEDCERTX2")!==false) ||
 								(strpos(str_replace(" ","",strtoupper($value['notes'])), "MEDCERT2X2")!==false)||
 								(strpos(str_replace(" ","",strtoupper($value['notes'])), "MEDCERT2")!==false)) {
 								//$iNetFeeTotalCount = $iNetFeeTotalCount + (200*2)*.30;
 																																				$iCurrExtraFeeValue+=200*2;
+							}
+*/							
+							if ((strpos(str_replace(" ","",strtoupper($value['notes'])), "MEDCERTX2")!==false) || (strpos(str_replace(" ","",strtoupper($value['notes'])), "MEDCERT2X2")!==false)) {
+								$iCurrExtraFeeValue+=200*2;
+							}
+							else if (strpos(str_replace(" ","",strtoupper($value['notes'])), "MEDCERT2")!==false) {
+								$iCurrExtraFeeValue+=200;
 							}
 							//added by Mike, 20250219
 							else if ((strpos(str_replace(" ","",strtoupper($value['notes'])), "MEDCERTX3")!==false) ||
