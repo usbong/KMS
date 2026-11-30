@@ -573,6 +573,18 @@ class Browse extends CI_Controller { //MY_Controller {
 		$data['nameParam'] = str_replace("\\","",$data['nameParam']);
 		$data['nameParam'] = str_replace("[","",$data['nameParam']);
 		$data['nameParam'] = str_replace("]","",$data['nameParam']);
+
+		//added by Mike, 20261130
+		if (isset($_POST['searchPriceParam'])) {
+			$data['searchPriceParam'] = $_POST['searchPriceParam'];
+			$data['searchPriceParam'] = trim($data['searchPriceParam']);
+
+			$data['searchPriceParam'] = str_replace("\\","",$data['searchPriceParam']);
+			$data['searchPriceParam'] = str_replace(",","",$data['searchPriceParam']);
+			$data['searchPriceParam'] = str_replace("\\","",$data['searchPriceParam']);
+			$data['searchPriceParam'] = str_replace("[","",$data['searchPriceParam']);
+			$data['searchPriceParam'] = str_replace("]","",$data['searchPriceParam']);
+		}
 		
 		date_default_timezone_set('Asia/Hong_Kong');
 		$dateTimeStamp = date('Y/m/d H:i:s');
