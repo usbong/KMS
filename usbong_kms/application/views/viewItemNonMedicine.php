@@ -10,7 +10,7 @@
 ' @company: USBONG
 ' @author: SYSON, MICHAEL B.
 ' @date created: 20200306
-' @date updated: 20260915; 20260909
+' @date updated: 20261130; 20260915
 ' @website address: http://www.usbong.ph
 -->
 <?php
@@ -118,14 +118,26 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 						input.browse-input
 						{
-							width: 100%;
-							max-width: 75%;
+							width: 65%;
+							max-width: 65%;
 							height: 100%;
 														
 							resize: none;							
 							font-size: 18pt;
 							/*margin-bottom: 0.5em;*/
 						}	
+
+						input.searchPrice-input
+						{
+							width: 12%;
+							max-width: 12%;
+							height: 100%;
+														
+							resize: none;							
+							font-size: 18pt;
+
+							/*margin-bottom: 0.5em;*/
+						}
 
 						button.Button-search
 						{
@@ -882,6 +894,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 			  <tr>
 				<td>				
 				  <input type="text" class="browse-input" placeholder="" name="nameParam" required>
+				  <input type="text" class="searchPrice-input" placeholder="Price" name="searchPriceParam">
 
 				  <!-- Buttons -->
 				  <button type="submit" class="Button-search">
