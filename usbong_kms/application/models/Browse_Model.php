@@ -693,7 +693,8 @@ class Browse_Model extends CI_Model
 		return $outputArray;
 	}	
 	
-	//edited by Mike, 20200411; edited by Mike, 20200819
+	//edited by Mike, 20261130; from 20200411
+	//via Name and Price (Optional) for non-med items
 	public function getNonMedicineDetailsListViaName($param) 
 	{		
 		//we use this at MOSC
@@ -747,6 +748,14 @@ class Browse_Model extends CI_Model
 		$this->db->where('t1.item_id!=', 0); //0 = NONE
 
 		$this->db->where('t1.item_type_id', 2); //2 = Non-medicine
+
+		//added by Mike, 20261130
+		if (isset($param['searchPriceParam'])) {
+			if (trim($param['searchPriceParam'])!=="") {
+				$this->db->where('t1.item_price', $param['searchPriceParam']); //2 = Non-medicine
+			}
+		}
+
 		
 		//added by Mike, 20211203
 		$this->db->where('t1.is_hidden', 0); //NOT hidden
