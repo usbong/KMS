@@ -10,7 +10,7 @@
 ' @company: USBONG
 ' @author: SYSON, MICHAEL B.
 ' @date created: 20200306
-' @date updated: 20260901; from 20260518
+' @date updated: 20261201; from 20260901
 ' @website address: http://www.usbong.ph
 -->
 <?php
@@ -633,20 +633,28 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 										if ((strpos(strtoupper($value['notes']), "DEXA2")!==false) or 
 										(strpos(strtoupper($value['notes']), "DEXAX2")!==false)) {
 											//$iMOSC = ($dCurrFeeValue-1000)*.30;
-											$iCurrExtraFeeValue += (1000);//*.30;
+											//edited by Mike, 20261201
+											//$iCurrExtraFeeValue += (1000);//*.30;
+											$iCurrExtraFeeValue += (1000*2);
 										}
 										//added by Mike, 20240907
 										else if ((strpos(strtoupper($value['notes']), "DEXA3")!==false) or 
 										(strpos(strtoupper($value['notes']), "DEXAX3")!==false)) {
-											$iCurrExtraFeeValue += (1500);//*.30;
+											//edited by Mike, 20261201
+											//$iCurrExtraFeeValue += (1500);//*.30;
+											$iCurrExtraFeeValue += (1000*3);
 										}	
 										else if ((strpos(strtoupper($value['notes']), "DEXA4")!==false) or 
-										(strpos(strtoupper($value['notes']), "DEXAX4")!==false)) {											
-											$iCurrExtraFeeValue += (2000);//*.30;
-										}																				
+										(strpos(strtoupper($value['notes']), "DEXAX4")!==false)) {
+											//edited by Mike, 20261201
+											//$iCurrExtraFeeValue += (2000);//*.30;
+											$iCurrExtraFeeValue += (1000*4);
+										}					
 										else {
 											//$iMOSC = ($dCurrFeeValue-500)*.30;
-											$iCurrExtraFeeValue += (500);//*.30;
+											//edited by Mike, 20261201
+											//$iCurrExtraFeeValue += (500);//*.30;
+											$iCurrExtraFeeValue += (1000);
 										}
 									}
 																		
@@ -895,20 +903,28 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 										if ((strpos(str_replace(" ","",strtoupper($value['notes'])), "DEXA2")!==false) or 
 										(strpos(str_replace(" ","",strtoupper($value['notes'])), "DEXAX2")!==false)) {											
 											//$iNetPF = ($value['fee']-1000)*.70+1000;
-											$iCurrExtraFeeValue += 1000;
+											//edited by Mike, 20261201
+											//$iCurrExtraFeeValue += 1000;
+											$iCurrExtraFeeValue += 1000*2;
 										}
 										//added by Mike, 20240907			
 										else if ((strpos(str_replace(" ","",strtoupper($value['notes'])), "DEXA3")!==false) or 
-										(strpos(str_replace(" ","",strtoupper($value['notes'])), "DEXAX3")!==false)) {											
-											$iCurrExtraFeeValue += 1500;
+										(strpos(str_replace(" ","",strtoupper($value['notes'])), "DEXAX3")!==false)) {
+											//edited by Mike, 20261201
+											//$iCurrExtraFeeValue += 1500;
+											$iCurrExtraFeeValue += 1000*3;
 										}										
 										else if ((strpos(str_replace(" ","",strtoupper($value['notes'])), "DEXA4")!==false) or 
-										(strpos(str_replace(" ","",strtoupper($value['notes'])), "DEXAX4")!==false)) {											
-											$iCurrExtraFeeValue += 2000;
+										(strpos(str_replace(" ","",strtoupper($value['notes'])), "DEXAX4")!==false)) {
+											//edited by Mike, 20261201
+											//$iCurrExtraFeeValue += 2000;
+											$iCurrExtraFeeValue += 1000*4;
 										}										
 										else {
 											//$iNetPF = ($value['fee']-500)*.70+500;
-											$iCurrExtraFeeValue += 500;
+											//edited by Mike, 20261201
+											//$iCurrExtraFeeValue += 500;
+											$iCurrExtraFeeValue += 1000;
 										}
 
 										//added by Mike, 20240403
