@@ -573,7 +573,7 @@ class Browse extends CI_Controller { //MY_Controller {
 		$data['nameParam'] = str_replace("\\","",$data['nameParam']);
 		$data['nameParam'] = str_replace("[","",$data['nameParam']);
 		$data['nameParam'] = str_replace("]","",$data['nameParam']);
-
+		
 		//added by Mike, 20261130
 		if (isset($_POST['searchPriceParam'])) {
 			$data['searchPriceParam'] = $_POST['searchPriceParam'];
@@ -584,6 +584,16 @@ class Browse extends CI_Controller { //MY_Controller {
 			$data['searchPriceParam'] = str_replace("\\","",$data['searchPriceParam']);
 			$data['searchPriceParam'] = str_replace("[","",$data['searchPriceParam']);
 			$data['searchPriceParam'] = str_replace("]","",$data['searchPriceParam']);
+		}
+
+		//added by Mike, 20261204
+		//if (strpos($data['nameParam']," ")===false) {
+		if ((strpos($data['nameParam']," ")===false) && (strlen($data['searchPriceParam'])==0)) {
+/*
+		if (((strpos(strtoupper($data['nameParam']),"LUMBAR SUPPORT")!==false) && (strlen($data['searchPriceParam'])==0)) || 
+			((strpos($data['nameParam']," ")===false) && (strlen($data['searchPriceParam'])==0))) {
+*/				
+			echo "<font color='#FF0000'><b>PAALALA:</font> PAKIDAGDAGAN PA NG <font color='#FF0000'>SEARCH WORD</font> O <font color='#FF0000'>PRICE</font> UPANG BUMILIS ANG PAGHAHANAP.</font></b><br/>";
 		}
 		
 		date_default_timezone_set('Asia/Hong_Kong');
@@ -596,6 +606,28 @@ class Browse extends CI_Controller { //MY_Controller {
 		$this->load->model('Browse_Model');
 	
 		$data['result'] = $this->Browse_Model->getNonMedicineDetailsListViaName($data);
+
+		//added by Mike, 20261204
+		//echo (strtok($data['nameParam']," "));
+					
+		if (strpos(strtoupper($data['nameParam']),"CORSET")!==false) {
+			$data['nameParam'] = str_replace("CORSET","LUMBAR",strtoupper($data['nameParam']));
+			$data['resultTwo'] = $this->Browse_Model->getNonMedicineDetailsListViaName($data);
+			
+			//$data['resultTwo']['searchPriceParam']="";
+			
+			//echo $data['result']."<br/>";
+			
+			if ($data['result']!==false) {
+				$data['result'] = array_merge($data['result'],$data['resultTwo']);
+			}
+			else {
+				$data['result']=$data['resultTwo'];
+			}
+			
+			echo "<font color='#FF0000'><b>PAALALA:</font> AWTOMATIKONG IDINAGDAG SA PAGHAHANAP SA \"<font color='#FF0000'>CORSET</font>\" ANG \"<font color='#FF0000'>LUMBAR</font>.\"</b><br/>";
+		}
+		
 
 //		echo "count: ".count($data['result']);
 
@@ -3699,7 +3731,8 @@ class Browse extends CI_Controller { //MY_Controller {
 				//use the $lastVisitedDate already in 	$data['result'][0]["medical_doctor_id"];
 			}
 			else {
-				echo $data['result'][0]["medical_doctor_id"]."<br/>";
+				//removed by Mike, 20261204
+				//echo $data['result'][0]["medical_doctor_id"]."<br/>";
 
 				$data['result'][0]["medical_doctor_id"]=$iTranMDID;
 				
