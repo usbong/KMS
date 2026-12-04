@@ -793,6 +793,12 @@ class Browse_Model extends CI_Model
 //		$this->db->limit(8);//1);
 		//removed by Mike, 20200819
 //		$this->db->limit(14);
+
+		//removed by Mike, 20261204
+		//no apparent speed improvement
+		//better to put another parameter like price
+		//or add another search word besides only "lumbar" or "corset" 
+		//$this->db->limit(100);
 		
 		$query = $this->db->get('item');
 
