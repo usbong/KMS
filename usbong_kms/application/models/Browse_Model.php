@@ -1562,7 +1562,10 @@ ice, t1.item_id, t1.item_total_sold, t2.quantity_in_stock, t2.expiration_date');
 		//$data['transactionDate'] = str_replace("DEL","",$data['transactionDate']);
 
 		//---------------------------------------		
-		$this->db->select('notes');
+		//edited by Mike, 20261210
+		//$this->db->select('notes');
+		$this->db->select('notes, transaction_quantity');
+		
 		$this->db->where('transaction_id',$iTransactionId);
 		$query = $this->db->get('transaction');
 		$row = $query->row();
@@ -1688,8 +1691,12 @@ ice, t1.item_id, t1.item_total_sold, t2.quantity_in_stock, t2.expiration_date');
 		
 		$this->db->where('item_id', 0);
 		
-		//added by Mike, 20260930
-		$this->db->where('transaction_id',$iTransactionId);
+		//edited by Mike, 20261210ñ from 20260930
+		//$this->db->where('transaction_id',$iTransactionId);
+		$this->db->where('transaction_id<=',$iTransactionId);
+		$this->db->where('transaction_id>',$iTransactionId-$row->transaction_quantity);
+		
+		//echo ">>>".$row->transaction_quantity;
 		
 		//added by Mike, 20260630
 		$this->db->where('medical_doctor_id', $param['medicalDoctorId']); 
