@@ -5326,7 +5326,9 @@ ice, t1.item_id, t1.item_total_sold, t2.quantity_in_stock, t2.expiration_date');
 	{			
 		//edited by Mike, 20201218
 		//$this->db->select('transaction_id, patient_id');
-		$this->db->select('transaction_id, patient_id, notes');
+		//edited by Mike, 20261211
+		//$this->db->select('transaction_id, patient_id, notes');
+		$this->db->select('transaction_date, transaction_id, patient_id, notes');
 
 		//edited by Mike, 20200602
 //        $this->db->where('notes',"IN-QUEUE; UNPAID");
@@ -5335,8 +5337,13 @@ ice, t1.item_id, t1.item_total_sold, t2.quantity_in_stock, t2.expiration_date');
 		//in addition, we do not add a new transactions for the patient that already has an unpaid transaction for the day
         $this->db->like('notes',"PAID"); 
 
-		$this->db->where('transaction_date', date('m/d/Y'));
+		//removed by Mike, 20261211
+		//$this->db->where('transaction_date', date('m/d/Y'));
+		
 		$this->db->where('patient_id', $param['patientId']);
+		
+		//added by Mike, 20261211
+		$this->db->order_by('added_datetime_stamp`', 'DESC');
 
 		$query = $this->db->get('transaction');	
 		
@@ -5346,14 +5353,28 @@ ice, t1.item_id, t1.item_total_sold, t2.quantity_in_stock, t2.expiration_date');
 //		}
 		
 		//TO-DO: -reverify: this				
-		if (count($rowArray)==0) {
+		//edited by Mike, 20261211
+		//if (count($rowArray)==0) {
+		if ((strpos($rowArray[0]['transaction_date'], date('m/d/Y'))===false)) {
+			
+			//added by Mike, 20261211
+			$sClassType="";
+			if (strpos($rowArray[0]['notes'], "SC;")!==false) {
+				$sClassType="SC; ";
+			}
+			else if (strpos($rowArray[0]['notes'], "PWD;")!==false) {
+				$sClassType="PWD; ";
+			}			
+
 			$data = array(						
 						'patient_id' => $param['patientId'],
 						'item_id' => 0,
 						'transaction_date' => date('m/d/Y'),
 						'report_id' => 0,
 						'medical_doctor_id' => $param['medicalDoctorId'],						
-						'notes' => "IN-QUEUE; UNPAID"
+						//edited by Mike, 20261211
+						//'notes' => "IN-QUEUE; UNPAID"
+						'notes' => $sClassType."IN-QUEUE; UNPAID"
 					);
 
 			$this->db->insert('transaction', $data);
@@ -5365,16 +5386,31 @@ ice, t1.item_id, t1.item_total_sold, t2.quantity_in_stock, t2.expiration_date');
 		}
 */		
 		else {
+
 			foreach ($rowArray as $rowValue) {
+
 				//"MED ONLY", "MEDICINE ONLY", "SNACK ONLY"
 				if (strpos($rowValue['notes'], "ONLY")!==false) {
+					
+					//added by Mike, 20261211
+					$sClassType="";
+					if (strpos($rowValue['notes'], "SC;")!==false) {
+						$sClassType="SC; ";
+					}
+					else if (strpos($rowValue['notes'], "PWD;")!==false) {
+						$sClassType="PWD; ";
+					}
+					
 					$data = array(						
 								'patient_id' => $param['patientId'],
 								'item_id' => 0,
 								'transaction_date' => date('m/d/Y'),
 								'report_id' => 0,
-								'medical_doctor_id' => $param['medicalDoctorId'],						
-								'notes' => "IN-QUEUE; UNPAID"
+								'medical_doctor_id' => $param['medicalDoctorId'],
+
+								//edited by Mike, 20261211
+								//'notes' => "IN-QUEUE; UNPAID"
+								'notes' => $sClassType."IN-QUEUE; UNPAID"
 							);
 
 					$this->db->insert('transaction', $data);
