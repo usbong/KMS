@@ -804,8 +804,14 @@ echo "notes".$value['fee']."<br/>";
 					}
 
 
-				//added by Mike, 20220317
-				$dTotalMDFee=$value['fee'];
+				//edited by Mike, 20261217; from 20220317
+				//$dTotalMDFee=$value['fee'];
+				
+				//echo ">>>>>>>>>>>>>".$dMedCertPrice;
+				//echo ">>>>>>>>>>>>>".$dDexaPrice;
+
+				$dTotalMDFee=$value['fee']-$dMedCertPrice-$dDexaPrice;
+				
 				$dTotalMDFeeWithDiscount=($dTotalMDFee/(1-0.20))*0.20;
 				
 				//echo "dTotalMDFee: ".$dTotalMDFee."<br/>";
@@ -855,7 +861,7 @@ echo "notes".$value['fee']."<br/>";
 							((strpos($resultPaid[0]['notes'],"PWD;")!==false))) {
 							
 							//note there'll always be a discounted amount here; raw amount auto-deducted; Mike, 20250501
-							
+														
 							echo "MD RECEIPT TOTAL (discounted: ".number_format($dTotalMDFeeWithDiscount+$dTotalMDDiscountedFeePlus, 2, '.', ',').")";
 						}
 						else {
@@ -1078,15 +1084,25 @@ echo "</a>";
 					if (!isset($dMedCertPrice)) {
 						$dMedCertPrice=0;
 					}
-					
-					//added by Mike, 20261217
+
+					//added by Mike, 20261217					
+					//DR. PEDRO OR DR. HONESTO
+					if (($resultPaid[0]['medical_doctor_id']==1) or
+						($resultPaid[0]['medical_doctor_id']==6)) {
+					}
+					else {
+						$dMedCertPrice=0;
+					}
+
 					//$dTotalMDXrayFeeWithDiscount=(($dTotalMDXrayFee-$dMedCertPrice)/(1-0.20))*0.20;
+
 					if ($dTotalMDXrayFee!==0) {
 						$dTotalMDXrayFeeWithDiscount=(($dTotalMDXrayFee-$dMedCertPrice)/(1-0.20))*0.20;
 					}
 					else {
 						$dTotalMDXrayFeeWithDiscount=0;
 					}
+					
 
 /*
 					//note: 800 -> 600; gives over 20% discount for SC classification;
