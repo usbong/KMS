@@ -7,7 +7,7 @@
   @company: USBONG
   @author: SYSON, MICHAEL B.
   @date created: 20200818
-  @date updated: 20260729; from 20260630
+  @date updated: 20261217; from 20260729
   @website address: http://www.usbong.ph  
 -->
 <?php
@@ -1121,8 +1121,15 @@ echo "</a>";
 						$dMedCertPrice=0;
 					}
 					
-					$dTotalMDXrayFeeWithDiscount=(($dTotalMDXrayFee-$dMedCertPrice)/(1-0.20))*0.20;
-
+					//added by Mike, 20261217
+					//$dTotalMDXrayFeeWithDiscount=(($dTotalMDXrayFee-$dMedCertPrice)/(1-0.20))*0.20;
+					if ($dTotalMDXrayFee!==0) {
+						$dTotalMDXrayFeeWithDiscount=(($dTotalMDXrayFee-$dMedCertPrice)/(1-0.20))*0.20;
+					}
+					else {
+						$dTotalMDXrayFeeWithDiscount=0;
+					}
+					
 /*
 					//note: 800 -> 600; gives over 20% discount for SC classification;
 					if (strpos($result[0]['notes'],"SC;")!==false) {
