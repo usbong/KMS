@@ -7,7 +7,7 @@
   @company: USBONG
   @author: SYSON, MICHAEL B.
   @date created: 20200818
-  @date updated: 20261217; from 20260729
+  @date updated: 20261219; from 20261217
   @website address: http://www.usbong.ph  
 -->
 <?php
@@ -588,11 +588,12 @@ echo "</a>";
 		<!-- patient transaction -->
 <?php		
 		//added by Mike, 20220317
-		$dTotalMDXrayFee=0;
+		$dTotalMOSCFee=0;
 		$dTotalLabFee=0;
 		$dTotalMedItemFee=0;
 		$dTotalMDDiscountedFeePlus=0;
 		$dDexaPrice=0; //added by Mike, 20260508
+		$dTotalMDFee=0; //added by Mike, 20261219
 		
 		//DR. HONESTO ONLY;
 		$sWithDoctorWhoUsesMOSCOfficialReceipt="";
@@ -601,9 +602,19 @@ echo "</a>";
 		if (($resultPaid!=null) and (count($resultPaid) > 0)) {					
 			//auto-identify fee, e.g. Consultation+Procedure, X-RAY
 			
-			//added by Mike, 2026030
+			//noted by Mike, 20261219; from 20260[?]30
 			$mdCount = 0;
+
+/*
+			//added by Mike, 20261219
+			$dMedCertPrice=0;
+			$dDexaPrice=0; 
+			$dDexaPriceDefault=1000; 
+			$dDexaCount=0;
+*/			
+			$dTotalMedCertDexaFee=0;
 			
+
 			//added by Mike, 20210902
 			foreach ($resultPaid as $value) {		
 /*
@@ -623,8 +634,26 @@ echo "notes".$value['fee']."<br/>";
 						
 						//echo "<b>PROF FEE: DR. ".$value['medical_doctor_name']."</b>";
 						
-						$sMedicalDoctorName="";
+						//echo ">>>>>>>>>>>>".$mdCount;
+
+						//edited by Mike, 20261219
+						//$sMedicalDoctorName="";						
+						if (!isset($sMedicalDoctorName)) {
+							$sMedicalDoctorName="";
+						}
+
 						if (isset($arrayMedicalDoctorName[$mdCount])) {
+							//edited by Mike, 20261219
+							//$sMedicalDoctorName=$arrayMedicalDoctorName[$mdCount];
+							
+							////echo ">>>".$sMedicalDoctorName;
+							////echo ">>>>>".$arrayMedicalDoctorName[$mdCount];
+							
+							//if same day; different MD;
+							if (strpos($sMedicalDoctorName,$arrayMedicalDoctorName[$mdCount])===false) {
+								$dTotalMedCertDexaFee=0;
+							}
+
 							$sMedicalDoctorName=$arrayMedicalDoctorName[$mdCount];
 						}
 											
@@ -634,12 +663,23 @@ echo "notes".$value['fee']."<br/>";
 						else {
 							echo "<b>PROF FEE: DR. ".$sMedicalDoctorName."</b>";
 						}
-						
+
+						//removed by Mike, 20261219
 						$dMedCertPrice=0;
 						$dDexaPrice=0; //added by Mike, 20250410
 						//added by Mike, 20260518
 						$dDexaPriceDefault=1000; 
 						$dDexaCount=0;
+
+						//removed by Mike, 20261219
+						//add all xray fees regardless of MD;
+						//$dTotalMOSCFee=0; 
+
+						$dTotalMDFee=0; //added by Mike, 20261219
+						
+						//removed by Mike, 20261219
+						//$dTotalMedCertDexaFee=0;
+						
 
 						if (strpos($value['notes'],"MEDCERT")!==false) {
 							$sMedCertToken=substr($value['notes'],strpos($value['notes'],"MEDCERT"),strlen("MEDCERT")+1);
@@ -653,9 +693,9 @@ echo "notes".$value['fee']."<br/>";
 								$dMedCertPrice=$dMedCertPrice*100;
 							}
 							
-							//echo "<b>PROF FEE: DR. ".$value['medical_doctor_name']."<br/>(WITH MEDCERT: @".$dMedCertPrice.")</b>";
+							//echo "<b>PROF FEE: DR. ".$value['medical_doctor_name']."<br/>(WITH MEDCERT: @".$dMedCertPrice.")</b>";							
 						}
-
+						
 						//added by Mike, 20250410
 						if (strpos($value['notes'],"DEXA")!==false) {
 							$sDexaToken=substr($value['notes'],strpos($value['notes'],"DEXA"),strlen("DEXA")+1);
@@ -682,6 +722,14 @@ echo "notes".$value['fee']."<br/>";
 							//echo "<b>PROF FEE: DR. ".$value['medical_doctor_name']."<br/>(WITH MEDCERT: @".$dMedCertPrice.")</b>";
 						}
 						
+						//added by Mike, 20261219
+						$dTotalMedCertDexaFee+=(0+$dMedCertPrice+$dDexaPrice);
+						
+						//echo ">>>>>>>>>>>>>>>".$dTotalMedCertDexaFee;
+						
+						//added by Mike, 20261219
+						$dTotalMDFee=$value['fee']-$dTotalMedCertDexaFee;
+						
 						echo "</td>";	
 						echo "<td class='columnFee'>";
 						//echo $value['fee'];
@@ -690,7 +738,7 @@ echo "notes".$value['fee']."<br/>";
 						//echo number_format($value['fee'], 2, '.', ',');
 						//edited by Mike, 20250410
 						//echo number_format($value['fee']-$dMedCertPrice, 2, '.', ',');
-						echo number_format($value['fee']-$dMedCertPrice-$dDexaPrice, 2, '.', ',');
+						echo number_format($dTotalMDFee, 2, '.', ',');
 						
 						echo "</td>";	
 						echo "<td class='columnFee'>";
@@ -698,7 +746,7 @@ echo "notes".$value['fee']."<br/>";
 						//echo "<b>".number_format($value['fee'], 2, '.', ',')."</b>";
 						//edited by Mike, 20250410
 						//echo "<b>".number_format($value['fee']-$dMedCertPrice, 2, '.', ',')."</b>";
-						echo "<b>".number_format($value['fee']-$dMedCertPrice-$dDexaPrice, 2, '.', ',')."</b>";
+						echo "<b>".number_format($dTotalMDFee, 2, '.', ',')."</b>";
 					
 						echo "</td>";
 					echo "</tr>";		
@@ -784,9 +832,13 @@ echo "notes".$value['fee']."<br/>";
 						($value['medical_doctor_id']==2) //drPeter 						
 						) {
 */
-						//edited by Mike, 20260508; from 20220317
-						$dTotalMDXrayFee+=$value['fee'];
-						//$dTotalMDXrayFee+=($value['fee']-$dDexaPrice);
+						//edited by Mike, 20261219; from 20260508
+						//$dTotalMOSCFee+=$value['fee'];
+						if (($value['medical_doctor_id']==1)) { //if DR PEDRO
+							$dTotalMOSCFee+=$value['fee'];
+						}
+						
+						//$dTotalMOSCFee+=($value['fee']-$dDexaPrice);
 
 						if ($value['medical_doctor_id']==6) {
 							$sWithDoctorWhoUsesMOSCOfficialReceipt=" (WITH DR. HONESTO)";						
@@ -816,8 +868,8 @@ echo "notes".$value['fee']."<br/>";
 				
 				//echo "dTotalMDFee: ".$dTotalMDFee."<br/>";
 
-				if (!isset($dTotalMDXrayFeeWithDiscount)) {
-					$dTotalMDXrayFeeWithDiscount=0;
+				if (!isset($dTotalMOSCFeeWithDiscount)) {
+					$dTotalMOSCFeeWithDiscount=0;
 				}
 
 /*				//removed by Mike, 20250501
@@ -832,10 +884,17 @@ echo "notes".$value['fee']."<br/>";
 					}
 				}
 */
-				//edited by Mike, 20241028; from 20230110
+
+				//edited by Mike, 20261219; from 20241028
+/*
 				if (($resultPaid[0]['medical_doctor_id']==1) or
-					($resultPaid[0]['medical_doctor_id']==6) /*or
-					($result[0]['medical_doctor_id']==4)*/) {
+					($resultPaid[0]['medical_doctor_id']==6)) {
+*/						
+				if (($value['medical_doctor_id']==1) or
+					($value['medical_doctor_id']==6)) { //if DR PEDRO
+
+//echo "!!!!".$dTotalMDFee;
+
 
 /*
 				if (($result[0]['medical_doctor_id']==1) or
@@ -843,38 +902,47 @@ echo "notes".$value['fee']."<br/>";
 					($result[0]['medical_doctor_id']==4) or
 					($result[0]['medical_doctor_id']==2)
 					) {
-					$dTotalMDXrayFeeWithDiscount+=$dTotalMDDiscountedFeePlus;
+					$dTotalMOSCFeeWithDiscount+=$dTotalMDDiscountedFeePlus;
 				}				
 				//note: add MD RECEIPT TOTAL only IF NOT DR. PEDRO OR DR. HONESTO
 				//adds: OR DR PETER
 */
 				}
 				else {
-					echo "<tr>";
-						echo "<td class='columnFee'>";
-						echo "</td>";			
-						echo "<td class='column'>";
-						echo "</td>";			
-						echo "<td class='columnItemHeaderList'>";
+/*
+					//edited by Mike, 20261219
+					if (($value['medical_doctor_id']==1)) { //if DR PEDRO
+					}
+					else {
+*/
+
+						echo "<tr>";
+							echo "<td class='columnFee'>";
+							echo "</td>";			
+							echo "<td class='column'>";
+							echo "</td>";			
+							echo "<td class='columnItemHeaderList'>";
+
+								if ((strpos($resultPaid[0]['notes'],"SC;")!==false) or
+									((strpos($resultPaid[0]['notes'],"PWD;")!==false))) {
+									
+									//note there'll always be a discounted amount here; raw amount auto-deducted; Mike, 20250501
+									echo "MD RECEIPT TOTAL (discounted: ".number_format($dTotalMDFeeWithDiscount+$dTotalMDDiscountedFeePlus, 2, '.', ',').")";
+								}
+								else {
+									echo "MD RECEIPT TOTAL";
+								}
 		
-						if ((strpos($resultPaid[0]['notes'],"SC;")!==false) or
-							((strpos($resultPaid[0]['notes'],"PWD;")!==false))) {
-							
-							//note there'll always be a discounted amount here; raw amount auto-deducted; Mike, 20250501
-														
-							echo "MD RECEIPT TOTAL (discounted: ".number_format($dTotalMDFeeWithDiscount+$dTotalMDDiscountedFeePlus, 2, '.', ',').")";
-						}
-						else {
-							echo "MD RECEIPT TOTAL";
-						}
-	
-						echo "</td>";
-						echo "<td class='columnFee'>";
-						echo "</td>";	
-						echo "<td class='columnFee'>";
-						echo "<b>".number_format($dTotalMDFee, 2, '.', ',')."</b>";
-						echo "</td>";
-					echo "</tr>";		
+							echo "</td>";
+							echo "<td class='columnFee'>";
+							echo "</td>";	
+							echo "<td class='columnFee'>";
+							echo "<b>".number_format($dTotalMDFee, 2, '.', ',')."</b>";
+							echo "</td>";
+						echo "</tr>";		
+/*
+					}
+*/					
 				}
 
 
@@ -934,7 +1002,7 @@ echo "notes".$value['fee']."<br/>";
 					echo "</tr>";
 
 					//added by Mike, 20220317
-					$dTotalMDXrayFee+=$value['x_ray_fee'];
+					$dTotalMOSCFee+=$value['x_ray_fee'];
 
 					$totalAmountFee+=$value['x_ray_fee'];								
 				}
@@ -1078,7 +1146,7 @@ echo "</a>";
 
 					//edited by Mike, 20260528
 					//no need to put a discount for med cert
-					//$dTotalMDXrayFeeWithDiscount=($dTotalMDXrayFee/(1-0.20))*0.20;
+					//$dTotalMOSCFeeWithDiscount=($dTotalMOSCFee/(1-0.20))*0.20;
 					
 					//edited by Mike, 20260606
 					if (!isset($dMedCertPrice)) {
@@ -1094,13 +1162,25 @@ echo "</a>";
 						$dMedCertPrice=0;
 					}
 
-					//$dTotalMDXrayFeeWithDiscount=(($dTotalMDXrayFee-$dMedCertPrice)/(1-0.20))*0.20;
+					//$dTotalMOSCFeeWithDiscount=(($dTotalMOSCFee-$dMedCertPrice)/(1-0.20))*0.20;
 
-					if ($dTotalMDXrayFee!==0) {
-						$dTotalMDXrayFeeWithDiscount=(($dTotalMDXrayFee-$dMedCertPrice)/(1-0.20))*0.20;
+					if ($dTotalMOSCFee!==0) {
+						
+						//edited by Mike, 20261219
+						//$dTotalMOSCFeeWithDiscount=(($dTotalMOSCFee-$dMedCertPrice)/(1-0.20))*0.20;
+
+						//echo ">>>".$dTotalMOSCFeeWithDiscount;
+
+						//$dTotalMOSCFeeWithDiscount=(($dTotalMDFee-$dTotalMOSCFee-$dTotalMedCertDexaFee)/(1-0.20))*0.20;
+						
+						$dTotalMOSCFeeWithDiscount=(($dTotalMOSCFee-$dTotalMedCertDexaFee)/(1-0.20))*0.20;
+						
+						
+						//echo ">>>>>>>>>>".$dTotalMOSCFeeWithDiscount;
+					
 					}
 					else {
-						$dTotalMDXrayFeeWithDiscount=0;
+						$dTotalMOSCFeeWithDiscount=0;
 					}
 					
 
@@ -1122,7 +1202,7 @@ echo "</a>";
 						($result[0]['medical_doctor_id']==4) or
 						($result[0]['medical_doctor_id']==2)						
 						) {
-*/						$dTotalMDXrayFeeWithDiscount+=$dTotalMDDiscountedFeePlus;
+*/						$dTotalMOSCFeeWithDiscount+=$dTotalMDDiscountedFeePlus;
 					}
 					
 					if ((strpos($resultPaid[0]['notes'],"SC;")!==false) or
@@ -1130,9 +1210,10 @@ echo "</a>";
 						
 						//edited by Mike, 20250501; from 20220317
 						//note: "WITH DR. HONESTO" TEXT NOT ANYMORE DISPLAYED
-						
-						if ($dTotalMDXrayFeeWithDiscount!=0) {
-							echo "MOSC RECEIPT TOTAL (discounted: ".number_format($dTotalMDXrayFeeWithDiscount, 2, '.', ',').")";
+						if ($dTotalMOSCFeeWithDiscount!=0) {
+							//edited by Mike, 20261219
+
+							echo "MOSC RECEIPT TOTAL (discounted: ".number_format($dTotalMOSCFeeWithDiscount, 2, '.', ',').")";
 						}
 						else {
 							echo "MOSC RECEIPT TOTAL".$sWithDoctorWhoUsesMOSCOfficialReceipt;
@@ -1147,8 +1228,9 @@ echo "</a>";
 					echo "<td class='columnFee'>";
 					//edited by Mike, 20260508
 					//DEXA price already discounted
-					echo "<b>".number_format($dTotalMDXrayFee+$dTotalLabFee+$dTotalMedItemFee, 2, '.', ',')."</b>";
-					//echo "<b>".number_format($dTotalMDXrayFee+$dTotalLabFee+$dTotalMedItemFee+$dDexaPrice, 2, '.', ',')."</b>";
+										
+					echo "<b>".number_format($dTotalMOSCFee+$dTotalLabFee+$dTotalMedItemFee, 2, '.', ',')."</b>";
+					//echo "<b>".number_format($dTotalMOSCFee+$dTotalLabFee+$dTotalMedItemFee+$dDexaPrice, 2, '.', ',')."</b>";
 					echo "</td>";
 				echo "</tr>";	
 		
