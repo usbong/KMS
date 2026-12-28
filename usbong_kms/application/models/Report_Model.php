@@ -1464,6 +1464,8 @@ class Report_Model extends CI_Model
 			foreach ($outputArray as &$outputRowValue) {
 				if ($outputRowValue['receipt_number'] == $rowValue['receipt_number']) {
 					$bIsFound = True;
+					
+					//echo ">>>".$outputRowValue['receipt_number']."<br/>";
 
 					//edited by Mike, 20200723
 //					if ($outputRowValue['receipt_id'] < $rowValue['receipt_id']) {
