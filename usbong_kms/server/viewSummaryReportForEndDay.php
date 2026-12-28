@@ -7,7 +7,7 @@
   @company: USBONG
   @author: SYSON, MICHAEL B.
   @date created: 20200522
-  @date updated: 20261130; from 20261119
+  @date updated: 20261228; from 20261130
   
   Input:
   1) Summary Worksheet with counts and amounts in .csv (comma-separated value) file at the Accounting/Cashier Unit
@@ -1601,25 +1601,37 @@ echo $value['fee']."<br/>";
 						if (strpos($value['notes'],"DEXA")!==false) {
 
 							if ((strpos(strtoupper($value['notes']), "DEXA2")!==false) ||
-								(strpos(strtoupper($value['notes']), "DEXAX2")!==false)){								
-								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500*2)*0.70 + 500*2;
+								(strpos(strtoupper($value['notes']), "DEXAX2")!==false)){
+								//edited by Mike, 20261201								
+								//$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500*2)*0.70 + 500*2;
+
+								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-1000*2)*0.70 + 1000*2;
 
 								$iDexaQuantityTotalCount = $iDexaQuantityTotalCount + 2;
 							}
 							else if ((strpos(strtoupper($value['notes']), "DEXA3")!==false) ||
-								(strpos(strtoupper($value['notes']), "DEXAX3")!==false)){								
-								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500*3)*0.70 + 500*3;
+								(strpos(strtoupper($value['notes']), "DEXAX3")!==false)){
+								//edited by Mike, 20261201								
+								//$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500*3)*0.70 + 500*3;
+
+								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-1000*3)*0.70 + 1000*3;
 
 								$iDexaQuantityTotalCount = $iDexaQuantityTotalCount + 3;
 							}
 							else if ((strpos(strtoupper($value['notes']), "DEXA4")!==false) ||
-								(strpos(strtoupper($value['notes']), "DEXAX4")!==false)){								
-								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500*4)*0.70 + 500*4;
+								(strpos(strtoupper($value['notes']), "DEXAX4")!==false)){
+								//edited by Mike, 20261201								
+								//$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500*4)*0.70 + 500*4;
+
+								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-1000*4)*0.70 + 1000*4;
 
 								$iDexaQuantityTotalCount = $iDexaQuantityTotalCount + 4;
 							}							
 							else {
-								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500)*0.70 + 500;								
+								//edited by Mike, 20261201								
+								//$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500)*0.70 + 500;								
+
+								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-1000)*0.70 + 1000;								
 								
 								//added by Mike, 20200531
 								$iDexaQuantityTotalCount = $iDexaQuantityTotalCount + 1;
@@ -1640,25 +1652,35 @@ echo $value['fee']."<br/>";
 */							
 							
 							if ((strpos(strtoupper($value['notes']), "DEXA2")!==false) ||
-								(strpos(strtoupper($value['notes']), "DEXAX2")!==false)){								
-								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500*2)*0.70 + 500*2;
+								(strpos(strtoupper($value['notes']), "DEXAX2")!==false)){
+								//edited by Mike, 20261201								
+								//$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500*2)*0.70 + 500*2;
+								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-1000*2)*0.70 + 1000*2;
 
 								$iDexaQuantityTotalCount = $iDexaQuantityTotalCount + 2;
 							}
 							else if ((strpos(strtoupper($value['notes']), "DEXA3")!==false) ||
-								(strpos(strtoupper($value['notes']), "DEXAX3")!==false)){								
-								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500*3)*0.70 + 500*3;
+								(strpos(strtoupper($value['notes']), "DEXAX3")!==false)){
+								//edited by Mike, 20261201								
+								//$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500*3)*0.70 + 500*3;
+								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-1000*3)*0.70 + 1000*3;
 
 								$iDexaQuantityTotalCount = $iDexaQuantityTotalCount + 3;
 							}
 							else if ((strpos(strtoupper($value['notes']), "DEXA4")!==false) ||
-								(strpos(strtoupper($value['notes']), "DEXAX4")!==false)){								
-								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500*4)*0.70 + 500*4;
+								(strpos(strtoupper($value['notes']), "DEXAX4")!==false)){
+								//edited by Mike, 20261201								
+								//$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500*4)*0.70 + 500*4;
+
+								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-1000*4)*0.70 + 1000*4;
 
 								$iDexaQuantityTotalCount = $iDexaQuantityTotalCount + 4;
 							}							
 							else {
-								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500)*0.70 + 500;
+								//edited by Mike, 20261201								
+								//$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-500)*0.70 + 500;
+
+								$iNetFeeTotalCount = $iNetFeeTotalCount + ($value['fee']-1000)*0.70 + 1000;
 								
 								//added by Mike, 20200531
 								$iDexaQuantityTotalCount = $iDexaQuantityTotalCount + 1;
@@ -1883,10 +1905,10 @@ echo $value['fee']."<br/>";
 				//if ($selectedNonMedicineTransactionReceiptResultArray = $mysqli->query("select t1.receipt_number, t1.receipt_type_id from receipt as t1 left join transaction as t2 on t1.transaction_id = t2.transaction_id where t2.transaction_id='".$value['transaction_id']."' and t1.receipt_type_id='2'"))
 				if ($selectedNonMedicineTransactionReceiptResultArray = $mysqli->query("select t1.receipt_number, t1.receipt_type_id from receipt as t1 left join transaction as t2 on t1.transaction_id = t2.transaction_id where t2.transaction_id='".$value['transaction_id']."' and t1.receipt_type_id='2' and t2.pas_fee!='0'"))					
 				{
-/*					
-					echo $value['item_name']."<br/>";
-					echo "dito".$value['transaction_id']."<br/>";
-*/
+					
+					//echo $value['item_name']."<br/>";
+					//echo "dito".$value['transaction_id']."<br/>";
+
 					$row = $selectedNonMedicineTransactionReceiptResultArray->fetch_assoc();
 
 /*
@@ -1906,6 +1928,8 @@ echo $value['fee']."<br/>";
 					echo $value['item_name'];
 					echo ">>>>dito".$value['transaction_id']."<br/>";
 */						
+					//echo ">>>>dito".$value['transaction_id']."<br/>";
+
 						//echo ">>>>DITO!";
 						
 						//edited by Mike, 20201223
