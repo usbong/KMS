@@ -1188,6 +1188,10 @@ echo "</a>";
 					}
 					else {
 						$dMedCertPrice=0;
+						
+						//added by Mike, 20261228
+						//otherwise, xray would get deduction if Dr Pedro has DEXA;
+						$dTotalMedCertDexaFee=0;
 					}
 
 					//$dTotalMOSCFeeWithDiscount=(($dTotalMOSCFee-$dMedCertPrice)/(1-0.20))*0.20;
@@ -1240,6 +1244,8 @@ echo "</a>";
 						//note: "WITH DR. HONESTO" TEXT NOT ANYMORE DISPLAYED
 						if ($dTotalMOSCFeeWithDiscount!=0) {
 							//edited by Mike, 20261219
+
+							//echo ">>>>";
 
 							echo "MOSC RECEIPT TOTAL (discounted: ".number_format($dTotalMOSCFeeWithDiscount, 2, '.', ',').")";
 						}
