@@ -10,7 +10,7 @@
 ' @company: USBONG
 ' @author: SYSON, MICHAEL B.
 ' @date created: 20200306
-' @date updated: 20261204; from 20261121
+' @date updated: 20261228; from 20261204
 ' @website address: http://www.usbong.ph
 
 //TO-DO: -fix: computer adds patient after pressing reload
@@ -590,6 +590,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 						//if (existingNotes.indexOf("ONLY")==-1) { //no "ONLY" keyword
 						if ((existingNotes.indexOf("ONLY")==-1) || (existingNotes.indexOf("TRANSACTION")==-1)) { //no "ONLY" keyword
 
+/*							//removed by Mike, 20261228; the same patient can have multiple PF transactions for the same MD on the same day; example, the patient came back after consultation and requested another official receipt;
 							if ((existingProfessionalFee!=0) && (professionalFee!=0)) {
 								//edited by Mike, 20260630
 								//alert("May nailagay nang PF sa record ng pasyente ngayong araw.");
@@ -600,6 +601,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 									return;
 								}
 							}
+*/
 
 							//edited by Mike, 20260703; multiple xray or lab transactions can be added on the same day, but for different MDs
 							//edited by Mike, 20260704

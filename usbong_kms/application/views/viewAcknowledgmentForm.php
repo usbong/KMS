@@ -7,7 +7,7 @@
   @company: USBONG
   @author: SYSON, MICHAEL B.
   @date created: 20200818
-  @date updated: 20261219; from 20261217
+  @date updated: 20261228; from 20261219
   @website address: http://www.usbong.ph  
 -->
 <?php
@@ -597,6 +597,9 @@ echo "</a>";
 		
 		//DR. HONESTO ONLY;
 		$sWithDoctorWhoUsesMOSCOfficialReceipt="";
+		
+		//added by Mike, 20261228
+		$mdTodayArray = array();
 
 		//edited by Mike, 20210628
 		if (($resultPaid!=null) and (count($resultPaid) > 0)) {					
@@ -642,7 +645,17 @@ echo "notes".$value['fee']."<br/>";
 							$sMedicalDoctorName="";
 						}
 
+						//added by Mike, 20261228
+						$bHasAddedMD=false;
+
 						if (isset($arrayMedicalDoctorName[$mdCount])) {
+							//added by Mike, 2026128
+							if (in_array($arrayMedicalDoctorName[$mdCount], $mdTodayArray, true)) {
+								$bHasAddedMD=true;
+							}
+
+							array_push($mdTodayArray, $arrayMedicalDoctorName[$mdCount]);
+							
 							//edited by Mike, 20261219
 							//$sMedicalDoctorName=$arrayMedicalDoctorName[$mdCount];
 							
@@ -679,7 +692,6 @@ echo "notes".$value['fee']."<br/>";
 						
 						//removed by Mike, 20261219
 						//$dTotalMedCertDexaFee=0;
-						
 
 						if (strpos($value['notes'],"MEDCERT")!==false) {
 							$sMedCertToken=substr($value['notes'],strpos($value['notes'],"MEDCERT"),strlen("MEDCERT")+1);
@@ -726,9 +738,15 @@ echo "notes".$value['fee']."<br/>";
 						$dTotalMedCertDexaFee+=(0+$dMedCertPrice+$dDexaPrice);
 						
 						//echo ">>>>>>>>>>>>>>>".$dTotalMedCertDexaFee;
-						
-						//added by Mike, 20261219
-						$dTotalMDFee=$value['fee']-$dTotalMedCertDexaFee;
+
+						//added by Mike, 20261228
+						if (!$bHasAddedMD) {	
+							//added by Mike, 20261219
+							$dTotalMDFee=$value['fee']-$dTotalMedCertDexaFee;
+						}
+						else {
+							$dTotalMDFee=$value['fee'];
+						}
 						
 						echo "</td>";	
 						echo "<td class='columnFee'>";
@@ -861,10 +879,17 @@ echo "notes".$value['fee']."<br/>";
 				
 				//echo ">>>>>>>>>>>>>".$dMedCertPrice;
 				//echo ">>>>>>>>>>>>>".$dDexaPrice;
-
-				$dTotalMDFee=$value['fee']-$dMedCertPrice-$dDexaPrice;
 				
-				$dTotalMDFeeWithDiscount=($dTotalMDFee/(1-0.20))*0.20;
+				//echo ">>".$value['fee'];
+
+				//edited by Mike, 20261228
+				//$dTotalMDFee=$value['fee']-$dMedCertPrice-$dDexaPrice;
+				$dTotalMDFeeTemp=$value['fee']-$dMedCertPrice-$dDexaPrice;
+				$dTotalMDFee=$value['fee'];
+
+				//echo ">>dTotalMDFee".$dTotalMDFee;
+				
+				$dTotalMDFeeWithDiscount=($dTotalMDFeeTemp/(1-0.20))*0.20;
 				
 				//echo "dTotalMDFee: ".$dTotalMDFee."<br/>";
 
@@ -937,6 +962,9 @@ echo "notes".$value['fee']."<br/>";
 							echo "<td class='columnFee'>";
 							echo "</td>";	
 							echo "<td class='columnFee'>";
+							
+							//echo ">>>>><br/>";
+							
 							echo "<b>".number_format($dTotalMDFee, 2, '.', ',')."</b>";
 							echo "</td>";
 						echo "</tr>";		
