@@ -4746,7 +4746,7 @@ $data['tranMedicalDoctorName']=$data['result'][0]["medical_doctor_name"];
 		
 		$this->load->model('Browse_Model');
 		$this->load->model('Report_Model');
-
+		
 		$this->Browse_Model->addNewTransactionForPatient($data);
 		
 		//edited by Mike, 20201128
@@ -6708,7 +6708,7 @@ $data['outputTransaction']['item_id'] = $data['result'][0]['item_id'];
 
 		$this->Browse_Model->addTransactionPaidReceipt($data);
 */				
-				
+		//debug; added by Mike, 20261229
 		$this->load->view('searchPatient', $data);		
 	}
 	
