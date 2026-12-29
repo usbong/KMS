@@ -1417,6 +1417,7 @@ class Report_Model extends CI_Model
 		}
 
 		$this->db->where('t4.receipt_number!=',0);					
+		
 
 		//TO-DO: -update: for January
 		//edited by Mike, 20200722
@@ -1425,8 +1426,16 @@ class Report_Model extends CI_Model
 		  $this->db->group_by('t4.receipt_id');		
 		}
 		else { //get the earliest transaction that use the receipt number						
-			//edited by Mike, 20200723
-			$this->db->group_by('t4.receipt_id');		
+			//edited by Mike, 20261229; from 20200723
+			//$this->db->group_by('t4.receipt_id');		
+
+			if ($param["receiptTypeName"]=="PAS") {
+				$this->db->group_by('t2.transaction_id');		
+				$this->db->where('t2.item_id!=',0);					
+			}
+			else {
+				$this->db->group_by('t4.receipt_id');		
+			}
 
 			//edited by Mike, 20200723; removed by Mike, 20200723
 			//$this->db->where('t4.receipt_id = (SELECT MIN(t.receipt_id) FROM receipt as t WHERE t.receipt_number=t4.receipt_number)',NULL,FALSE);
@@ -1458,27 +1467,43 @@ class Report_Model extends CI_Model
 		
 		array_push($outputArray, $rowArray[0]);
 		$bIsFound = False;
-		
-		foreach ($rowArray as $rowValue) {
-			$bIsFound = False;			
-			foreach ($outputArray as &$outputRowValue) {
-				if ($outputRowValue['receipt_number'] == $rowValue['receipt_number']) {
-					$bIsFound = True;
-					
-					//echo ">>>".$outputRowValue['receipt_number']."<br/>";
 
-					//edited by Mike, 20200723
-//					if ($outputRowValue['receipt_id'] < $rowValue['receipt_id']) {
-					if ($outputRowValue['transaction_id'] < $rowValue['transaction_id']) {
-						$outputRowValue = $rowValue;
-						unset($outputRowValue);
-						break;
-					}
+		//edited by Mike, 20261229		
+		if ($param["receiptTypeName"]=="PAS") {
+			foreach ($rowArray as $rowValue) {
+				if (!in_array($rowValue,$outputArray)) {
+					//echo ">>ARRAY PUSH; rowValue".$rowValue['transaction_id']."<br/>";
+					
+					array_push($outputArray, $rowValue);
 				}
-			}			
-			
-			if (!$bIsFound) {				
-				array_push($outputArray, $rowValue);
+			}
+		}
+		else {
+			foreach ($rowArray as $rowValue) {
+				$bIsFound = False;			
+				
+				////echo ">>rowValue".$rowValue['transaction_id']."<br/>";
+				
+				foreach ($outputArray as &$outputRowValue) {
+					if ($outputRowValue['receipt_number'] == $rowValue['receipt_number']) {
+						$bIsFound = True;
+						
+						////echo ">>>".$outputRowValue['receipt_number']."<br/>";
+						////echo ">>>".$outputRowValue['transaction_id']."<br/>";
+
+						//edited by Mike, 20200723
+	//					if ($outputRowValue['receipt_id'] < $rowValue['receipt_id']) {
+						if ($outputRowValue['transaction_id'] < $rowValue['transaction_id']) {
+							$outputRowValue = $rowValue;
+							unset($outputRowValue);
+							break;
+						}
+					}
+				}			
+				
+				if (!$bIsFound) {				
+					array_push($outputArray, $rowValue);
+				}
 			}
 		}
 		

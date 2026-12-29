@@ -1656,6 +1656,10 @@ ice, t1.item_id, t1.item_total_sold, t2.quantity_in_stock, t2.expiration_date');
 		$this->db->where('transaction_date', $param['transactionDate']);
 		$this->db->where('patient_id', $param['patientId']); //$param['patientIdParam']);
 		
+		//added by Mike, 20261219
+		$this->db->where('transaction_id<=',$iTransactionId);
+		$this->db->where('transaction_id>',$iTransactionId-$row->transaction_quantity);
+
 		//removed by Mike, 20261120;
 		//update even the non-med items
 		//TODO: -reverify: this
@@ -2175,6 +2179,13 @@ ice, t1.item_id, t1.item_total_sold, t2.quantity_in_stock, t2.expiration_date');
 			);				
 			$this->db->insert('receipt', $data);
 		}
+		
+		//added by Mike, 20261229
+		if (count($rowArray)!=0) {
+			if ($rowArray[0]['pas_fee']!=0) { 		
+				$this->addTransactionPaidReceiptPartTwo($param);
+			}
+		}
 	}	
 	
 	//added by Mike, 20210926
@@ -2337,14 +2348,80 @@ ice, t1.item_id, t1.item_total_sold, t2.quantity_in_stock, t2.expiration_date');
 				//$this->db->insert('receipt', $data);
 				array_push($outputArray, $data);
 			}
+
+
+			//added by Mike, 20261229
+			//TODO: -reverify: this
+			if ($param['non_med_fee']!=0) {
+				$param['transactionId']=$transactionId;
+				$this->addTransactionPaidReceiptPartTwo($param);
+			}
 		}
 
-
-		
 		foreach ($outputArray as $dataValue) {
 			$this->db->insert('receipt', $dataValue);
 		}		
 	}	
+
+	//added by Mike, 20261229
+	public function addTransactionPaidReceiptPartTwo($param) {
+		//add rest of the transactions for the non-med items,
+		//in case the patient had two separate sets of transactions 
+		
+		//echo "HEY!!!";
+		
+		//if ($param['non_med_fee']!=0) {
+			
+			//NON-MEDICINE
+			$param['receiptNumber'] = $param['receiptNumberPAS'];
+			
+			if ($param['receiptNumber']!=0) {
+				$param['receiptTypeId'] = 2;
+
+				//part 1
+				$this->db->select('patient_id, transaction_date, medical_doctor_id');
+				$this->db->where('transaction_id',$param['transactionId']);
+				$query = $this->db->get('transaction');
+				$rowArray = $query->result_array();
+
+//echo ">>>>".$rowArray[0]['patient_id']."<br/>";
+				
+				
+				//part 2
+				$this->db->select('transaction_id');
+				//$this->db->where('transaction_date',$rowArray[0]['transaction_date']);
+				
+				$this->db->where('transaction_date',date('m/d/Y'));
+				
+				$this->db->where('patient_id',$rowArray[0]['patient_id']);
+				$this->db->where('medical_doctor_id',$rowArray[0]['medical_doctor_id']);
+				$this->db->where('item_id!=',0);
+				$query = $this->db->get('transaction');
+				$rowArrayTwo = $query->result_array();
+
+				//part 3
+				foreach ($rowArrayTwo as $value) {
+
+					$currTransactionId=$value['transaction_id'];
+
+//echo ">>>>>> currTransactionId: ".$currTransactionId."<br/>";
+
+					if ($currTransactionId==$param['transactionId']) {
+						continue;
+					}
+
+					$dataValue = array(
+						'receipt_type_id' => $param['receiptTypeId'],
+						'transaction_id' => $currTransactionId,
+						'receipt_number' => $param['receiptNumberPAS']
+					);				
+					
+					$this->db->insert('receipt', $dataValue);
+				}
+			}
+		//}		
+	}
+	
 
 	//added by Mike, 20200508; edited by Mike, 20200710
 	//add: to receipt each transaction 
@@ -2542,12 +2619,19 @@ ice, t1.item_id, t1.item_total_sold, t2.quantity_in_stock, t2.expiration_date');
 			if ($param['transactionId']<0) {
 				break;
 			}
+		
+			//added by Mike, 20261229
+			if (count($rowArray)!=0) {
+				if ($rowArray[0]['pas_fee']!=0) { 		
+					$this->addTransactionPaidReceiptPartTwo($param);
+				}
+			}
 		}
 		
 		foreach ($outputArray as $dataValue) {
 			$this->db->insert('receipt', $dataValue);
 		}		
-	}	
+	}
 
 	
 	//added by Mike, 20200508; edited by Mike, 20200710
